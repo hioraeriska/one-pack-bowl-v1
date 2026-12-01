@@ -1,10 +1,20 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "output";
-mkdirSync(outDir, { recursive: true });
+const ENTRY_FILE = "entry.txt";
 
-const recipe = `THE GOLDEN-CRUNCH BUTTER NOODLE BOWL
+function resolveOutDir(): string {
+  return process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+}
+
+function writeEntry(dir: string, text: string): void {
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, ENTRY_FILE), text, "utf8");
+}
+
+const outDir = resolveOutDir();
+
+const RECIPE = `THE GOLDEN-CRUNCH BUTTER NOODLE BOWL
 One pack, one pot, fifteen minutes — and the pack upgrades itself.
 
 THE TWIST: before the noodles ever touch water, snap off a small handful of the dry block and fry it for 60 seconds in hot oil until golden. Those shards go on top at the end, so every spoonful has crunch against the rich broth. No extra shopping, no soggy bowl.
@@ -34,5 +44,5 @@ THREE RULES FOR A BOWL THAT STAYS RICH, BALANCED, NOT SOGGY
 3. Crunch on top, never in. Keep the crispy shards, spring onion and sesame dry until the second you serve. Anything crunchy that goes in early turns to mush.
 `;
 
-writeFileSync(join(outDir, "entry.txt"), recipe, "utf8");
-console.log(recipe);
+writeEntry(outDir, RECIPE);
+console.log(RECIPE);
